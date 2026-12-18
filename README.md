@@ -1,107 +1,45 @@
 # MoirAI
-This repository is intended for academic and scientific research purposes.
 
-A Robust Multimodal Recommendation Framework for TV 3.0, Streaming Platforms, and Social Media Ecosystems
-MoirAI is a research framework for multimodal recommendation systems designed to operate in modern digital ecosystems, including TV 3.0, streaming services, and social media platforms.
-The framework integrates:
+**Moirai: A Robust Multimodal Recommendation Framework for TV 3.0, Streaming Platforms, and Social Media Ecosystems**
 
-- BLIP-based multimodal feature extraction and denoising
-- Dual-Graph Neural Networks (DualGNN)
-- Contextual Mixture-of-Experts (MoE)
-- Sharpness-Aware Mirror Gradient (SAM-MG) optimization
-The objective is to provide robust recommendations under sparse interactions, multimodal noise, preference drift, and distribution shifts.
+[![Python](https://img.shields.io/badge/Python-3.13.18-blue.svg)](https://www.python.org/)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.14.1%2Bcu130-ee4c2c.svg)](https://pytorch.org/)
+[![PyG](https://img.shields.io/badge/PyG-2.8.1-3C2179.svg)](https://pyg.org/)
+[![Reproducibility](https://img.shields.io/badge/GPU%20Determinism-Bit--Exact%20(0.0e%2B00)-brightgreen.svg)](#reproducibility--strict-determinism)
 
+> **Academic Research Artifact:** This repository provides the self-contained, 100% bit-exact reproducible Google Colab experimental suite accompanying the paper *"Moirai: A Robust Multimodal Recommendation Framework for TV 3.0, Streaming Platforms, and Social Media Ecosystems"* (PPGI–UTFPR).
 
-Repository Structure
+---
+
+## Overview
+
+**Moirai** is a modular Early-Fusion Dual-Graph recommendation framework aligned with the six-stage multimodal recommender systems (MMRS) taxonomy (*extraction, filtration, bridging, fusion, augmentation, and optimization*). It integrates:
+
+- **Explicit Vision–Language Manifold Alignment:** Projects 768-dimensional visual and textual embeddings into a shared latent space ($d = 64$) via LeakyReLU cross-modal fusion.
+- **Zero-Leakage Dual-Graph Neural Networks ($\mathcal{G}_{UI}$ and $\mathcal{G}_{II}$):** Two-layer GCN message passing over the user–item bipartite graph and the top-$M$ ($M=10$) item–item co-occurrence graph built **exclusively from training interactions**.
+- **Sparse Contextual Mixture-of-Experts (MoE):** $E = 4$ experts with noisy Top-$k_e$ ($k_e = 2$) gating conditioned on viewing time slot ($t \in \{0,\dots,23\}$) and household region ($l \in \{0,\dots,9\}$).
+- **Comparative Optimization Audit (SAM-MG vs. Standard AdamW):** Evaluates Sharpness-Aware Mirror Gradient ($\rho = 0.05$, $\lambda_{\mathrm{mg}} = 0.005$) against standard AdamW ($\text{weight\_decay} = 10^{-4}$) across all architectural combinations and controlled visual noise intensities.
+
+All experiments are conducted on a **100% synthetically generated controlled TV 3.0 proxy benchmark (0% observed audience logs)** to isolate architectural mechanics without data leakage. All conclusions are strictly scoped to this controlled simulation; longitudinal evaluation on real-world audience logs and comparisons against official external baselines (e.g., DualGNN, SLMRec, SGBD, LightGCN) remain future work.
+
+---
+
+## Repository Structure
+
+```text
 MoirAI/
-│
-├── MoirAI.ipynb
-├── README.md
-├── LICENSE
-└── CITATION.cff
-This repository was intentionally designed around a single executable notebook to maximize reproducibility and simplify experimental validation.
-
-
-Google Colab Notebook
-The entire workflow is contained in:
-MoirAI.ipynb
-The notebook includes:
-
-1. Environment Setup
-2. Dependency Installation
-3. Dataset Preparation
-4. BLIP Feature Extraction
-5. Multimodal Fusion
-6. Dual-Graph Construction
-7. Contextual MoE Module
-8. SAM-MG Optimization
-9. Model Training
-10. Ranking Evaluation
-11. Robustness Analysis
-12. Reproduction of Experimental Results
-
-
-Research Overview
-MoirAI addresses several challenges commonly found in recommendation systems:
-
-- Sparse user interactions
-- Household profile conflicts
-- Multimodal data noise
-- Temporal preference drift
-- Continuous catalog evolution
-The framework combines multimodal representation learning with graph-based recommendation and robust optimization strategies to improve recommendation quality and resilience.
-
-
-Architecture
-The framework follows a six-stage multimodal recommendation pipeline:
-
-1. Extraction
-2. Filtration
-3. Bridging
-4. Fusion
-5. Augmentation
-6. Optimization
-
-
-Experimental Results
-The notebook reproduces the experimental protocol described in the paper and evaluates:
-
-- Recall@K
-- Precision@K
-- NDCG@K
-- Corruption Sensitivity
-Results are compared against ablated baseline architectures derived from DualGNN and SLMRec under identical evaluation settings.
-
-
-Running the Notebook
-Open the notebook directly in Google Colab and execute all cells sequentially.
-Runtime → Run all
-No additional project structure is required.
-
-
-Reproducibility
-All experiments, metrics, figures, and analyses reported in the paper can be reproduced from the single notebook:
-MoirAI.ipynb
-The notebook was designed as a self-contained artifact for academic evaluation, peer review, and future extensions.
-
-
-Citation
-If you use this repository in your research, please cite:
-@article{simonae2026moirai,
-  title={Moirai: A Robust Multimodal Recommendation Framework for TV 3.0, Streaming Platforms, and Social Media Ecosystems},
-  author={Simonae, Marcelo Massashi and Gomede, Everton},
-  year={2026}
-}
-
-
-Authors
-Marcelo Massashi Simonae
-Graduate Program in Informatics (PPGI)
-Federal University of Technology – Paraná (UTFPR)
-Cornélio Procópio, Brazil
-Everton Gomede
-Federal University of Technology – Paraná (UTFPR)
-
-
-License
-This repository is intended for academic and scientific research purposes.
+├── MoirAI.ipynb                  # Self-contained, bit-exact reproducible Colab notebook (Cells 1–8)
+├── README.md                     # Project documentation and reproduction guide
+└── artifacts/                    # Exported directly by Cell 8 of MoirAI.ipynb
+    ├── config.json               # Full configuration, dataset stats, paired & factorial test JSON
+    ├── results_summary.json      # Complete summary of ablation, robustness & scalability
+    ├── per_seed_results.csv      # Raw K=5 metrics for all 8 variants × 5 seeds (40 runs)
+    ├── ablation_summary.csv      # Mean ± std across 5 seeds for the 2×2×2 ablation
+    ├── paired_tests.csv          # All paired t-tests, 95% CIs, and Cohen's dz
+    ├── factorial_effects.csv     # Within-optimizer 2×2 and full 2×2×2 factorial effects
+    ├── robustness_results.csv    # Visual Gaussian noise robustness (c ∈ [0.00, 1.00])
+    ├── scalability_results.csv   # Sparse PyG GCNConv latency, throughput & peak VRAM
+    ├── fig_ablation.png          # 300-DPI 2×2×2 ablation figure (Figure 4)
+    ├── fig_robustness.png        # 300-DPI noise robustness curve (Figure 5)
+    ├── fig_scalability.png       # 300-DPI Tesla T4 scalability profile (Figure 6)
+    └── latex_tables.tex          # Auto-generated LaTeX tables matching exact runtime outputs
