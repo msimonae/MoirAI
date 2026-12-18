@@ -1,0 +1,5 @@
+---
+
+## 3. Detalhe Rápido Antes de Fazer `git push`
+
+No `MoirAI.ipynb` anexado existe uma última célula residual (Célula 17) com `from google.colab import drive; drive.mount('/content/drive')`[cite: 103]. Recomendo **removê-la antes de subir para o GitHub**, assim qualquer revisor que clicar em *Runtime → Run all* executará todas as células sem interrupção por autenticação do Google Drive. Também vale commitar os arquivos gerados pela Célula 8 dentro de uma pasta `artifacts/` (ou na raiz, ajustando a árvore do `README.md` se preferir deixá-los na raiz).
