@@ -31,7 +31,7 @@ MoirAI/
 ├── MoirAI.ipynb                  # Self-contained, bit-exact reproducible Colab notebook (Cells 1–8)
 ├── README.md                     # Project documentation and reproduction guide
 ├── LICENSE                       # Academic & scientific research license
-├── CITATION.cff                  # Citation metadata
+├── CITATION.bib                  # Citation metadata
 └── artifacts/                    # Exported directly by Cell 8 of MoirAI.ipynb
     ├── config.json               # Full configuration, dataset stats, paired & factorial test JSON
     ├── results_summary.json      # Complete summary of ablation, robustness & scalability
