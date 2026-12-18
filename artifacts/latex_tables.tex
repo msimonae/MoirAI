@@ -1,0 +1,99 @@
+% --- TABLE 2: FULL 2x2x2 FACTORIAL ABLATION (K=5, 8 VARIANTS) ---
+\begin{table}[ht]
+\centering
+\caption{Full $2 \times 2 \times 2$ internal ablation (BLIP $\times$ MoE $\times$ Optimizer) on the synthetic TV 3.0 proxy benchmark ($K=5$, all-unrated protocol, $N_{\mathrm{cand}}=4{,}991$, 1 relevant test item/user, 0 excluded users, mean $\pm$ std across 5 deterministic seeds; random baseline $\mathrm{NDCG@5}=0.0006$; best values in \textbf{bold}).}
+\label{tab:ablation_main}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Moirai Variant} & \textbf{Recall@5} & \textbf{Precision@5} & \textbf{NDCG@5} \\
+\hline
+Moirai (Full, SAM-MG) & $0.0032 \pm 0.0015$ & $0.0006 \pm 0.0003$ & $0.0018 \pm 0.0008$ \\
+Moirai w/o MoE (SAM-MG) & $0.0032 \pm 0.0022$ & $0.0006 \pm 0.0004$ & $0.0015 \pm 0.0012$ \\
+Moirai w/o BLIP (SAM-MG) & $0.0028 \pm 0.0011$ & $0.0006 \pm 0.0002$ & $0.0016 \pm 0.0007$ \\
+Moirai w/o MoE \& BLIP (SAM-MG) & $0.0016 \pm 0.0005$ & $0.0003 \pm 0.0001$ & $0.0010 \pm 0.0005$ \\
+\hline
+\textbf{Moirai (Full, AdamW)} & $\mathbf{0.0042 \pm 0.0018}$ & $\mathbf{0.0008 \pm 0.0004}$ & $\mathbf{0.0025 \pm 0.0010}$ \\
+Moirai w/o MoE (AdamW) & $0.0010 \pm 0.0017$ & $0.0002 \pm 0.0003$ & $0.0004 \pm 0.0008$ \\
+Moirai w/o BLIP (AdamW) & $0.0034 \pm 0.0015$ & $0.0007 \pm 0.0003$ & $0.0020 \pm 0.0007$ \\
+Moirai w/o MoE \& BLIP (AdamW) & $0.0024 \pm 0.0023$ & $0.0005 \pm 0.0005$ & $0.0018 \pm 0.0019$ \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE 3: PER-SEED NDCG@5 ACROSS ALL 8 VARIANTS ---
+\begin{table}[ht]
+\centering
+\footnotesize
+\caption{Per-seed NDCG@5 across all five deterministic seeds for both SAM-MG and standard AdamW $2 \times 2$ architectural ablations.}
+\label{tab:per_seed}
+\begin{tabular}{|c|cccc|cccc|}
+\hline
+ & \multicolumn{4}{c|}{\textbf{SAM-MG}} & \multicolumn{4}{c|}{\textbf{Standard AdamW}} \\
+\hline
+\textbf{Seed} & \textbf{Full} & \textbf{w/o MoE} & \textbf{w/o BLIP} & \textbf{w/o Both} & \textbf{Full} & \textbf{w/o MoE} & \textbf{w/o BLIP} & \textbf{w/o Both} \\
+\hline
+42 & 0.0017 & 0.0011 & 0.0019 & 0.0014 & 0.0019 & 0.0000 & 0.0020 & 0.0000 \\
+43 & 0.0026 & 0.0008 & 0.0017 & 0.0014 & 0.0024 & 0.0004 & 0.0021 & 0.0035 \\
+44 & 0.0027 & 0.0021 & 0.0025 & 0.0004 & 0.0040 & 0.0000 & 0.0031 & 0.0040 \\
+45 & 0.0006 & 0.0004 & 0.0005 & 0.0004 & 0.0015 & 0.0000 & 0.0010 & 0.0016 \\
+46 & 0.0015 & 0.0033 & 0.0016 & 0.0014 & 0.0028 & 0.0018 & 0.0019 & 0.0000 \\
+\hline
+\end{tabular}
+\\[4pt]\footnotesize Paired $t$-tests (NDCG@5): SAM-MG Full vs.\ w/o MoE ($\bar{\Delta}=+0.0003$, $p=0.6526$); AdamW Full vs.\ w/o MoE ($\bar{\Delta}=+0.0021$, $p=0.0166$); Full AdamW vs.\ Full SAM-MG ($\bar{\Delta}=+0.0007$, $p=0.0791$; Recall@5 $p=0.0341$).
+\end{table}
+
+% --- TABLE 4: 2x2x2 FACTORIAL MAIN EFFECTS & INTERACTIONS (NDCG@5) ---
+\begin{table}[ht]
+\centering
+\caption{Three-way $2 \times 2 \times 2$ factorial decomposition of main effects and interactions on NDCG@5 across five deterministic seeds ($df=4$).}
+\label{tab:factorial}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Factorial Effect} & \textbf{Estimate (Mean $\pm$ Std)} & \textbf{95\% CI} & \textbf{$t$-stat} & \textbf{$p$-value} \\
+\hline
+Main Effect: Optimizer (AdamW $-$ SAM-MG) & $+0.0002 \pm 0.0006$ & $[-0.0006, +0.0010]$ & $+0.753$ & 0.4935 \\
+Main Effect: Sparse MoE & $+0.0008 \pm 0.0005$ & $[+0.0001, +0.0015]$ & $+3.377$ & \textbf{0.0279} \\
+Main Effect: BLIP Multimodal Fusion & $-0.0001 \pm 0.0007$ & $[-0.0009, +0.0008]$ & $-0.176$ & 0.8687 \\
+Interaction: BLIP $\times$ MoE & $+0.0008 \pm 0.0015$ & $[-0.0012, +0.0027]$ & $+1.101$ & 0.3327 \\
+Interaction: MoE $\times$ Optimizer & $+0.0007 \pm 0.0011$ & $[-0.0007, +0.0021]$ & $+1.313$ & 0.2594 \\
+Interaction: BLIP $\times$ Optimizer & $-0.0008 \pm 0.0012$ & $[-0.0023, +0.0007]$ & $-1.491$ & 0.2101 \\
+3-Way Interaction: BLIP $\times$ MoE $\times$ Opt. & $+0.0022 \pm 0.0025$ & $[-0.0009, +0.0054]$ & $+1.972$ & 0.1198 \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE 5: NOISE ROBUSTNESS (FULL SAM-MG vs. FULL ADAMW) ---
+\begin{table}[ht]
+\centering
+\caption{Robustness under visual Gaussian noise ($\sigma_{\mathrm{noise}} = c \cdot \sigma_v$, $\sigma_v = 0.3498$, mean $\pm$ std across 5 deterministic seeds).}
+\label{tab:robustness}
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+\textbf{Noise $c$} & \textbf{SAM-MG NDCG@5} & \textbf{SAM-MG $D(c)$} & \textbf{AdamW NDCG@5} & \textbf{AdamW $D(c)$} \\
+\hline
+0.00 & $0.0018 \pm 0.0008$ & $0.0000 \pm 0.0000$ & $0.0025 \pm 0.0010$ & $0.0000 \pm 0.0000$ \\
+0.10 & $0.0018 \pm 0.0008$ & $0.0000 \pm 0.0000$ & $0.0027 \pm 0.0009$ & $-0.0931 \pm 0.1059$ \\
+0.25 & $0.0018 \pm 0.0007$ & $-0.0219 \pm 0.1447$ & $0.0025 \pm 0.0010$ & $0.0188 \pm 0.1000$ \\
+0.50 & $0.0016 \pm 0.0007$ & $0.0670 \pm 0.0733$ & $0.0025 \pm 0.0004$ & $-0.0640 \pm 0.2325$ \\
+1.00 & $0.0017 \pm 0.0004$ & $-0.1199 \pm 0.6637$ & $0.0024 \pm 0.0004$ & $-0.0982 \pm 0.5195$ \\
+\hline
+\end{tabular}
+\end{table}
+
+% --- TABLE 6: EMPIRICAL SCALABILITY PROFILING ---
+\begin{table}[ht]
+\centering
+\caption{Empirical scalability profiling on Tesla T4 using sparse \texttt{GCNConv} inference (543,044 trainable parameters; 20,000 candidate scores/pass).}
+\label{tab:scalability}
+\begin{tabular}{|r|c|r|c|}
+\hline
+\textbf{Edges $|\mathcal{E}|$} & \textbf{Latency (ms)} & \textbf{Throughput (scores/s)} & \textbf{Peak Mem.\ (MB)} \\
+\hline
+1,000 & $7.44 \pm 0.16$ & 2,687,618 & 441.22 \\
+5,000 & $6.22 \pm 0.32$ & 3,213,884 & 441.43 \\
+10,000 & $5.85 \pm 0.10$ & 3,416,706 & 441.95 \\
+50,000 & $6.44 \pm 0.10$ & 3,107,157 & 444.08 \\
+100,000 & $7.77 \pm 0.08$ & 2,575,132 & 452.59 \\
+\hline
+\end{tabular}
+\end{table}
