@@ -44,4 +44,6 @@ MoirAI/
     ├── fig_ablation.png          # 300-DPI 2×2×2 ablation figure (Figure 4)
     ├── fig_robustness.png        # 300-DPI noise robustness curve (Figure 5)
     ├── fig_scalability.png       # 300-DPI Tesla T4 scalability profile (Figure 6)
+    ├── moirai_dual_graph_3d.html # INTERACTIVE 3D DUAL-GRAPH VISUALIZATION (ALL G_UI & G_II EDGES)  
     └── latex_tables.tex          # Auto-generated LaTeX tables matching exact runtime outputs
+    
