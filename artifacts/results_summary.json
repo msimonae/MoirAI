@@ -174,37 +174,37 @@
   "scalability_summary": [
     {
       "Edges_E": 1000,
-      "Latency_ms_mean": 7.441533533362114,
-      "Latency_ms_std": 0.158281400721272,
-      "Throughput_scores_per_sec": 2687618.0709709064,
+      "Latency_ms_mean": 7.492789800009329,
+      "Latency_ms_std": 0.2547952839504658,
+      "Throughput_scores_per_sec": 2669232.760269759,
       "Peak_Memory_MB": 441.2197265625
     },
     {
       "Edges_E": 5000,
-      "Latency_ms_mean": 6.22300089998286,
-      "Latency_ms_std": 0.32141400854456487,
-      "Throughput_scores_per_sec": 3213883.513990025,
+      "Latency_ms_mean": 6.10224353333327,
+      "Latency_ms_std": 0.190471678771449,
+      "Throughput_scores_per_sec": 3277483.091382829,
       "Peak_Memory_MB": 441.4345703125
     },
     {
       "Edges_E": 10000,
-      "Latency_ms_mean": 5.8535905000098865,
-      "Latency_ms_std": 0.0986434851474336,
-      "Throughput_scores_per_sec": 3416706.378754411,
+      "Latency_ms_mean": 5.729818766682608,
+      "Latency_ms_std": 0.06936286380197225,
+      "Throughput_scores_per_sec": 3490511.7970388085,
       "Peak_Memory_MB": 441.9453125
     },
     {
       "Edges_E": 50000,
-      "Latency_ms_mean": 6.436751800000214,
-      "Latency_ms_std": 0.1045446380681054,
-      "Throughput_scores_per_sec": 3107157.246609903,
+      "Latency_ms_mean": 6.22958420001017,
+      "Latency_ms_std": 0.0712960776394701,
+      "Throughput_scores_per_sec": 3210487.146151319,
       "Peak_Memory_MB": 444.0810546875
     },
     {
       "Edges_E": 100000,
-      "Latency_ms_mean": 7.766590900003696,
-      "Latency_ms_std": 0.08285834410569413,
-      "Throughput_scores_per_sec": 2575132.4174922723,
+      "Latency_ms_mean": 7.562512633353435,
+      "Latency_ms_std": 0.1861388973918103,
+      "Throughput_scores_per_sec": 2644623.681260738,
       "Peak_Memory_MB": 452.58544921875
     }
   ],
